@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tradutor Bardesco → Texto</title>
+</head>
+<body>
+  <h1>Tradutor Bardesco → Texto</h1>
+
+  <textarea id="input" rows="6" cols="50" placeholder="Cole o texto bardesco aqui..."></textarea>
+  <br><br>
+  <button onclick="decodificar()">Traduzir</button>
+  <br><br>
+  <textarea id="output" rows="6" cols="50" placeholder="Tradução aparecerá aqui..." readonly></textarea>
+
+  <script>
+    const mapa = {
+      "♩":"a","♪":"b","♫":"c","♬":"d","𝄞":"e","𝄢":"f","𝄡":"g","𝄪":"h","𝄫":"i","✧":"j",
+      "☽":"k","❖":"l","♭":"m","♯":"n","♪♬":"o","♩♫":"p","✦":"q","𝄞♪":"r","♬♩":"s","♫𝄢":"t",
+      "𝄡♫":"u","✪":"v","𝄞♩":"w","♬✧":"x","♫♭":"y","𝄫♪":"z",
+      "•":".",",̇":",","✺":"!","❓":"?"
+    };
+
+    function decodificar() {
+      const input = document.getElementById("input").value;
+      let texto = input;
+
+      // ordenar por tamanho pra evitar confusão (ex: ♪♬ antes de ♪)
+      const chaves = Object.keys(mapa).sort((a,b)=>b.length - a.length);
+      for (const simb of chaves) {
+        const regex = new RegExp(simb.replace(/([.*+?^${}()|\[\]\/\\])/g, "\\$1"), "g");
+        texto = texto.replace(regex, mapa[simb]);
+      }
+
+      document.getElementById("output").value = texto;
+    }
+  </script>
+</body>
+</html>
